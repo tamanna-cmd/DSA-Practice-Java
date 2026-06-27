@@ -1,0 +1,168 @@
+import java.util.*;
+class practice {
+
+    static class Node {
+        int data;
+        Node next;
+
+        Node (int data){
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    static Node insertFirst(Node head, int data){
+        Node newNode = new Node(data);
+        if(head == null){
+            head = newNode;
+            
+        }
+        newNode.next = head;
+        head = newNode;
+        
+    };
+
+    static Node insertEnd(Node head, int data){
+        Node newNode = new Node(data);
+        if(head == null){
+            head = newNode;
+            return;
+        }
+
+        Node temp = head;
+        while (temp.next!=null) {
+            temp = temp.next;
+        }
+
+        newNode = temp.next;
+    };
+
+    static void insertMiddle(Node head, int data, int idx){
+        Node newNode = new Node(data);
+        if(head == null){
+            head = newNode;
+            return;
+        }
+
+        int count = 0;
+        Node temp = head;
+        while (count!=idx-2) {
+            count++;
+            temp = temp.next;
+        }
+
+        temp.next.next = newNode.next;
+        newNode = temp.next.next;
+    };
+
+    static void removeFirst(Node head){
+        if(head == null){
+            return;
+        }
+
+        if(head.next == null){
+            return;
+        }else {
+            head = head.next;
+        }
+    };
+
+    static void removeEnd(Node head){
+        if(head == null){
+            return;
+        }
+
+        if(head.next == null){
+            return;
+        }
+
+        Node temp = head;
+        while(temp.next.next!=null){
+            temp = temp.next;
+        }
+        temp.next = null;
+    };
+
+    static void removeMiddle(Node head, int idx){
+        if(head == null){
+            return;
+        }
+
+        int count = 0;
+        Node temp = head;
+        while(count!=idx-1){
+            temp = temp.next;
+        }
+        temp.next = temp.next.next;
+    };
+
+    static void searchTarget(Node head, int target){
+        Node temp = head;
+        int count = 0;
+        while(temp.data == target){
+            count++;
+            temp = temp.next;
+        }
+        System.err.println(count);
+    };
+
+    static void reverse(Node head){
+        if(head == null) return;
+
+        Node curr = head;
+        Node prev = null;
+
+        while(curr!=null){
+            Node nextTemp = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = nextTemp;
+        }
+
+        print(prev);
+    }
+
+    static void removeDuplicate(Node head){
+
+        if(head == null) return;
+        Node curr = head;
+
+        while(curr!=null && curr.next!=null){
+            if(curr.data  == curr.next.data){
+                curr.next = curr.next.next; 
+            } else {
+                curr = curr.next;
+            }
+        }
+
+        print(head);
+
+    }
+
+    static void print(Node head){
+        if (head==null) {
+            return;
+        }
+
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data+"->");
+            temp = temp.next;
+        }
+    }
+
+    public static void main(String[] args) {
+        
+        Node head = null;
+        insertFirst(null, 10);
+        insertEnd(head , 30);
+        insertFirst(head, 60);
+        print(head);
+
+
+
+        reverse(head);
+       
+    }
+
+}

@@ -1,0 +1,204 @@
+1. int[] arr = {1,2,4,5,6,7,3,6};
+        Arrays.sort(arr);
+        int k = 12;
+        int n = arr.length;
+
+        int left = 0;
+        int right = n-1;
+
+        while(left<right){
+            int sum = arr[left] + arr[right];
+            if(sum>k){
+                right--;
+            }else {
+                left++;
+            }
+        }
+
+        System.out.println(arr[left] + "," + arr[right]);
+        
+
+2. int[] arr = {1,2,4,5,6,7,3,6};
+        int count = 1;
+        int candidate = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+            if(arr[i]== candidate) {
+                count++;
+            } else {
+                count--;
+                if(count == 0){
+                    candidate = arr[i];
+                    count++;
+                }
+            }
+        }
+
+
+3. int[] arr = {1,2,3,4,5,2,5};
+
+        int max = 0;
+        for (int num : arr) {
+            if(num>max){
+                max = num;
+            }
+        }
+
+        int[] freq = new int[max+1];
+        for (int i = 0; i < arr.length; i++) {
+            freq[arr[i]]++;
+        }
+
+        int maxf = 0;
+        int ele = 0;
+        for (int i = 0; i < freq.length; i++) {
+            if(freq[i]>maxf){
+                maxf=freq[i];
+                ele = i;
+            }
+        }
+
+        System.out.println(maxf);
+        System.out.println(ele);
+
+4. int[] arr ={3,2,0,5,6,0,4,0,3};
+        int pos = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+            if(arr[i]!=0){
+                arr[pos]= arr[i];
+                pos++;
+            }
+        }
+
+        while (pos < arr.length) {
+            arr[pos] = 0;
+            pos++;
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i]+ " ");
+        }
+
+5. int[] arr = {-2, -3, 4, -1, -2, 1, 5, -3};
+
+        int currSum = arr[0];
+        int maxSum = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+            currSum = Math.max(arr[i], currSum + arr[i]);
+            maxSum = Math.max(maxSum, currSum);
+        }
+
+        System.out.println(maxSum);
+
+6. int[] arr = {1,2,3,4,5};
+        int k = 2;
+        int n = arr.length;
+
+        k=k%n;
+
+        for (int i = 0,j=n-1; i < j; i++, j--) {
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+
+        for (int i = 0,j=k-1; i < j; i++, j--) {
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+
+        for (int i = k,j=n-1; i < j; i++, j--) {
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+
+7. String s = "Arman";
+        String sb = new StringBuilder(s).reverse().toString();
+        s.toLowerCase();
+        for (char ch : s.toCharArray()) {
+            
+            if('a'==ch||'e'==ch||'i'==ch||'o'==ch||'u'==ch){
+                count++;
+            }
+        }
+
+8.  String s = "arman";
+        int[] freq = new int[26];
+        for (char ch : s.toCharArray()) {
+            freq[ch-'a']++;
+        }
+
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] > 0) {
+                System.out.println((char)(i +'a') + " -> " + freq[i]);
+            }
+        }
+
+9. char[] ch1 = s1.toCharArray();
+        char[] ch2 = s2.toCharArray();
+
+        Arrays.sort(ch1);
+        Arrays.sort(ch2);
+
+        if(Arrays.equals(ch1,ch2)){
+            System.out.println("valid Anagram");
+        }else{
+            System.out.println("not anagram");
+        }
+
+10. String s1 = "listen";
+        String s2 = "silent";
+
+        if (s1.length()!=s2.length()) {
+            System.out.println("not anagram");
+        }
+
+        int[] freq = new int[26];
+
+        for (char ch : s1.toCharArray()) {
+            freq[ch-'a']++;
+        }
+
+        for (char ch : s2.toCharArray()) {
+            freq[ch-'a']--;
+        }
+
+        for (int i : freq) {
+            if (i!=0) {
+                System.out.println("not anagram");
+            }
+        }
+
+        System.out.println("anagram");
+
+11. String s = "swiss";
+
+        int[] freq = new int[256];
+
+        for (char ch : s.toCharArray()) {
+            freq[ch]++;
+        }
+
+        for (char ch : s.toCharArray()) {
+            if(freq[ch] == 1){
+                System.out.println(ch);
+                break;
+            }
+        }
+    
+12. String s = "A man, a plan, a canal: Panama";
+       s = s.replaceAll("[^a-zA-Z0-9]","").toLowerCase();
+       int n = s.length();
+       for (int i = 0; i < n; i++) {
+          if(s.charAt(i)!=s.charAt(n-i-1)){
+            System.out.println("not valid palindrome");
+          }
+       }
+
+       System.out.println("valid palindrome");
+
+13. 
